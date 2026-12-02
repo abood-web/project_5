@@ -1,0 +1,1325 @@
+* {
+    margin: 0;
+    padding: 0;
+    outline: 0;
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+}
+
+// varibles 
+$sub_color :#ff5f60;
+$box_shadow : 0 0 14px 4px rgba(0, 0, 0, 0.7);
+$tran :all 0.4s ease-in-out;
+$primary-orange: #fd7e14;
+$light-orange: #ffdcb8;
+$text-color: #555;
+// متغيرات للشاشات
+$breakpoint-md: 768px;
+$breakpoint-sm: 576px;
+
+//fonts
+@font-face {
+    font-family: j_reg;
+    src: url(../webfonts/JF-regular.ttf);
+}
+
+@font-face {
+    font-family: j_med;
+    src: url(../webfonts/JF-\med.ttf);
+}
+
+@font-face {
+    font-family: j_bold;
+    src: url(../webfonts/ge-tv.ttf);
+}
+
+body,
+html {
+    font-family: j_reg !important;
+}
+
+// start hed
+.hed {
+    width: 100%;
+    background-size: cover !important;
+    background-position: center;
+    text-align: center;
+
+    //start nav
+    .na_v {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 50px;
+
+        .logo {
+            img {
+                object-fit: cover;
+                width: 126px;
+                height: 50px;
+            }
+        }
+
+
+        .nav_content {
+            display: flex;
+            align-items: center !important;
+            justify-content: space-between;
+            gap: 110px;
+            position: relative;
+
+            ul {
+                padding-top: 10px;
+                list-style-type: none;
+                display: flex;
+                align-items: center;
+                justify-content: space-evenly;
+                gap: 38px;
+
+                li {
+                    padding-top: 10px;
+
+                    a {
+                        padding: 10px 20px;
+                        text-decoration: none;
+                        display: inline-block;
+                        color: #fff;
+                        transition: $tran;
+                        border-radius: 50px;
+
+                        &:hover {
+                            background-color: $sub_color;
+
+                        }
+
+                        &:active {
+                            background-color: #fff;
+                            color: rgba(101, 0, 255, 0.8);
+                            border-color: rgba(101, 0, 255, 0.8);
+                        }
+                    }
+                }
+            }
+            .singIndiv {
+                .singInbtn {
+                    color: #fff;
+                    font-size: 18px;
+                    padding: 10px 20px;
+                    background-color: $sub_color;
+                    border-radius: 50px;
+                    transition: $tran;
+    
+                    &:hover {
+                        color: $sub_color;
+                        background-color: #fff;
+                    }
+    
+                    &:active {
+                        background-color: #fff;
+                        color: rgba(101, 0, 255, 0.8);
+                        border-color: rgba(101, 0, 255, 0.8);
+                    }
+                }
+                .singIndivp2 {
+                        display: none;
+                        padding-top: 20px;
+                    form {
+                        padding: 10px 20px;
+                        background-color: rgba(255, 95, 96 , 0.9);
+                        border-radius: 20px;
+                        label {
+                            font-size: 25px;
+                            font-weight: bold;
+                            font-family: j_bold;
+                            color: #fff;
+                            padding: 5px 15px;
+                            background-color: #694bff;
+                            border-radius: 15px;
+                        }
+                        .input {
+                            width: 100%;
+                            padding: 5px 10px;
+                            border-radius: 15px;
+                            margin: 10px 0px;
+                            border: none;
+                            &::placeholder {
+                                color: rgba(255, 95, 96 , 0.9);
+                            }
+                        }
+                        .butt {
+                            padding: 5px 15px;
+                            background-color: #694bff;
+                            color: #fff;
+                            font-size: 17px;
+                            border: 0;
+                            border-radius: 15px;
+                            margin: 10px;
+                            transition: $tran;
+                            &:hover {
+                                background-color: #fff;
+                                color:  rgba(255, 95, 96 , 0.9);
+                            }
+                        }
+                    }
+                }
+                
+            }
+        }
+
+        @media (min-width:320px) and (max-width: 999px) {
+            .nav_content {
+                display: none;
+            }
+        }
+
+        .mob_cont {
+            display: none;
+
+            span {
+                .bar {
+                    color: #fff;
+                    font-size: 30px;
+                    padding: 10px 20px;
+                    border-radius: 25px;
+                    transition: $tran;
+
+                    &:hover {
+                        color: #fff;
+                        background-color: rgba(32, 1, 78, 0.404);
+                    }
+
+                    &:active {
+                        border-radius: 0px;
+                        background-color: transparent;
+                    }
+                }
+
+                .sons_bar {
+                    .ul_bars {
+                        /* ضروري جداً لإخفاء المحتوى الداخلي */
+                        overflow: hidden;
+                        /* يجعل الارتفاع صفر */
+                        max-height: 0;
+                        /* لجعل الظهور ناعم */
+                        opacity: 0;
+                        transition: $tran;
+                        /* مهمة للحركة تكون بصفر*/
+                        /* الحل الاخر  */
+                        max-height: 0;
+                        /* يغلق الارتفاع تماماً */
+                        opacity: 0;
+                        /* شفافية كاملة */
+                        overflow: hidden;
+                        /* يمنع ظهور المحتوى خارج الحدود */
+                        visibility: hidden;
+                        /* يمنع التفاعل مع الروابط وهي مخفية */
+                        padding: 0px 20px;
+                        background-color: rgba(46, 33, 65, 0.37);
+                        border-radius: 15px;
+                        list-style-type: none;
+                        transition: max-height 0.5s ease-in-out,
+                            opacity 0.4s ease,
+                            visibility 0.4s,
+                            padding 0.5s ease;
+
+                        li {
+                            padding: 10px;
+
+                            a {
+                                font-size: 15px;
+                                text-decoration: none;
+                                color: #fff;
+                                padding: 5px 10px;
+                                border-radius: 12.5px;
+                                transition: $tran;
+
+                                &:hover {
+                                    color: #fff;
+                                    background-color: rgb(26, 18, 39);
+                                }
+
+                                &:active {
+                                    background-color: #fff;
+                                    color: rgba(101, 0, 255, 0.8);
+                                    border-color: rgba(101, 0, 255, 0.8);
+                                }
+                            }
+                        }
+                    }
+
+                    .singIndiv {
+                .singInbtn {
+                    color: #fff;
+                    font-size: 18px;
+                    padding: 10px 20px;
+                    background-color: $sub_color;
+                    border-radius: 50px;
+                    transition: $tran;
+    
+                    &:hover {
+                        color: $sub_color;
+                        background-color: #fff;
+                    }
+    
+                    &:active {
+                        background-color: #fff;
+                        color: rgba(101, 0, 255, 0.8);
+                        border-color: rgba(101, 0, 255, 0.8);
+                    }
+                }
+                .singIndivp2 {
+                        display: none;
+                        padding-top: 20px;
+                    form {
+                        padding: 10px 20px;
+                        background-color: rgba(255, 95, 96 , 0.9);
+                        border-radius: 20px;
+                        label {
+                            font-size: 25px;
+                            font-weight: bold;
+                            font-family: j_bold;
+                            color: #fff;
+                            padding: 5px 15px;
+                            background-color: #694bff;
+                            border-radius: 15px;
+                        }
+                        .input {
+                            width: 100%;
+                            padding: 5px 10px;
+                            border-radius: 15px;
+                            margin: 10px 0px;
+                            border: none;
+                            &::placeholder {
+                                color: rgba(255, 95, 96 , 0.9);
+                            }
+                        }
+                        .butt {
+                            padding: 5px 15px;
+                            background-color: #694bff;
+                            color: #fff;
+                            font-size: 17px;
+                            border: 0;
+                            border-radius: 15px;
+                            margin: 10px;
+                            transition: $tran;
+                            &:hover {
+                                background-color: #fff;
+                                color:  rgba(255, 95, 96 , 0.9);
+                            }
+                        }
+                    }
+                }
+                
+            }
+
+                }
+
+
+
+            }
+        }
+
+        @media (min-width : 320px) and (max-width : 999px) {
+            .mob_cont {
+                display: block;
+
+                span {
+                    display: flex;
+                    display: inline-block;
+
+                    &:hover .sons_bar .ul_bars {
+                        /* max-height: 500px;  
+    opacity: 1;
+    padding-top: 20px; */
+                        /* الحل الاخر  */
+                        max-height: 500px;
+                        opacity: 1;
+                        visibility: visible;
+                        padding: 20px;
+
+                    }
+
+                    &:hover .singIn {
+                        opacity: 1;
+                    }
+
+
+                    .sons_bar {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 5px;
+
+                        .ul_bars {
+                            li {
+                                transform: translateX(-20px);
+                                transition: all 0.4s ease;
+                            }
+
+                            &:hover .ul_bars li {
+                                text-align: center !important;
+                                transform: translateX(-20px);
+                                transition: all 0.4s ease;
+                            }
+                        }
+
+                        .singIn {
+                            transition-duration: 0.4s;
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+    }
+
+    @media (min-width : 320px) and (max-width : 999px) {
+        .na_v {
+            align-items: start;
+        }
+    }
+
+    //end nav
+    //start hed_content
+
+
+    .hed_content {
+        padding-top: 154px;
+        padding-bottom: 155px;
+
+        .hed_contentp1 {
+            padding-left: 115px;
+
+            h1 {
+                color: #fff;
+                font-size: 70px;
+                font-weight: bolder;
+            }
+
+            p {
+                color: #fff;
+                padding-bottom: 55px;
+            }
+
+            a {
+                padding: 15px 30px;
+                font-size: 18px;
+                font-weight: bold;
+                text-decoration: none;
+                color: #fff;
+                border-radius: 50px;
+                border: 1px solid transparent;
+                transition: $tran;
+                background-color: $sub_color;
+                border-radius: 50px;
+                font-family: j_reg;
+
+                &:hover {
+                    background-color: rgba(101, 0, 255, 0.8);
+                    color: $sub_color;
+                    border: 1px solid $sub_color;
+                }
+
+                &:active {
+                    background-color: #fff;
+                    color: rgba(101, 0, 255, 0.8);
+                    border-color: rgba(101, 0, 255, 0.8);
+                }
+            }
+        }
+
+
+
+        .hed_contentp2 {
+            .im1 {
+                object-fit: cover !important;
+                width: 656px;
+                height: 440px;
+                position: relative;
+            }
+
+
+
+            .hed_contentp2A {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                position: absolute;
+
+
+                .im2 {
+                    object-fit: cover;
+                    width: 20px;
+                    height: 23px;
+                }
+
+                span {
+                    padding-top: 18px;
+                    font-size: 13.15px;
+                    color: #fff;
+                    font-weight: bold;
+
+                    &:nth-child(0) {
+                        color: #000 !important;
+                    }
+
+                }
+            }
+
+            @media (min-width:1371px) {
+                .hed_contentp2A {
+                    display: none !important;
+                }
+            }
+
+
+            .p2A1 {
+                top: 38px;
+                left: 304px;
+
+                transform: rotate(-10deg);
+            }
+
+            .p2A2 {
+                top: 185px;
+                left: 273px;
+                transform: rotate(0deg);
+            }
+
+            .p2A3 {
+                width: 17%;
+                top: 171px;
+                left: 457px;
+                transform: rotate(16deg);
+            }
+
+            .p2A4 {
+                top: 333px;
+                left: 162px;
+                transform: rotate(0deg);
+            }
+
+            .p2A5 {
+                top: 333px;
+                left: 319px;
+                transform: rotate(0deg);
+            }
+
+            .p2A6 {
+                width: 17%;
+                top: 333px;
+                left: 454px;
+                transform: rotate(0deg);
+            }
+        }
+
+    }
+
+    @media (min-width:320px) and (max-width:999px) {
+        .hed_content {
+            padding-top: 64px;
+            padding-bottom: 65px;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: right;
+
+            .hed_contentp1 {
+                width: 100%;
+                padding-left: 55px;
+
+                h1 {
+                    font-size: 40px;
+                }
+
+            }
+
+            .hed_contentp2 {
+                width: 100%;
+
+                .im1 {
+                    padding-top: 50px;
+                    width: 350px;
+                    height: 265px;
+                }
+
+                .hed_contentp2A {
+                    display: none;
+                }
+            }
+
+        }
+    }
+
+    @media (min-width: 1000px) and (max-width:1354px) {
+        .hed_content {
+            padding-top: 34px;
+            padding-bottom: 45px;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: right;
+
+            .hed_contentp1 {
+                width: 100%;
+                padding-left: 55px;
+
+                h1 {
+                    font-size: 40px;
+                }
+
+            }
+
+            .hed_contentp2 {
+                width: 100%;
+
+                .im1 {
+                    padding-top: 50px;
+                    width: 350px;
+                    height: 265px;
+                }
+
+                .hed_contentp2A {
+                    display: none;
+                }
+            }
+
+        }
+    }
+
+    //
+
+
+
+    // @media (min-width:1356px) {
+    //     .hed_content {
+    //         display: flex;
+    //         align-items: center;
+    //         justify-content: center;
+    //     }
+    // }
+    //end hed_content
+
+}
+
+// end hed
+
+
+
+// Start ex_sec
+
+.ex_sec {
+    padding: 80px 0;
+    position: relative;
+
+    .ex_secall {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: absolute;
+        top: -91px;
+        left: 151px;
+
+        .ex_secap {
+            width: 40%;
+        }
+
+        // تنسيق القسم الأول (الكارت الأحمر)
+        .ex_secallp1 {
+            position: relative;
+            margin-top: 20px;
+
+            // الشريط الداكن العلوي في الصورة
+            &::before {
+                content: "";
+                position: absolute;
+                top: -10px;
+                left: 0;
+                width: 100%;
+                height: 40px;
+                background-color: #1f3148;
+                border-radius: 20px 20px 0 0;
+                z-index: 1;
+            }
+
+            .ex_secap1 {
+                position: relative;
+                z-index: 2; // ليكون فوق الشريط الداكن
+                background-color: #ff5f60;
+                padding: 50px 30px;
+                border-radius: 20px;
+                text-align: center;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+                a {
+                    display: inline-block;
+                    text-decoration: none;
+                    font-size: 30px;
+                    font-weight: bold;
+                    color: #fff;
+                    transition: $tran;
+
+                    &::after {
+                        content: "";
+                        width: 20%;
+                        display: block;
+                        height: 1px;
+                        background-color: #fff;
+                        margin: auto;
+                        transition: $tran;
+                    }
+
+                    &:hover::after {
+                        height: 2px;
+                        width: 100%;
+                    }
+                }
+
+                p {
+                    color: #ffafb0;
+                    font-size: 18px;
+                    margin-bottom: 25px;
+                }
+
+                form {
+                    position: relative;
+                    display: flex;
+                    justify-content: center;
+
+                    input {
+                        width: 100%;
+                        padding: 12px 25px;
+                        border-radius: 50px;
+                        border: none;
+                        outline: none;
+                    }
+
+                    button {
+                        position: absolute;
+                        right: 0;
+                        top: 0;
+                        height: 100%;
+                        background-color: #1f3148;
+                        border: none;
+                        border-radius: 0 50px 50px 0;
+                        padding: 0 20px;
+                        display: flex;
+                        align-items: center;
+                    }
+                }
+            }
+        }
+
+        // تنسيق القسم الثاني (الكاروسيل بجانب الكارت)
+        .ex_secallp2 {
+            padding: 140px 0px 0px 0px;
+            width: 45%;
+
+            .testimonial-content {
+                .quote {
+                    font-style: italic;
+                    font-size: 1.1rem;
+                    color: $text-color;
+                    margin-bottom: 20px;
+                }
+
+                .author {
+                    color: $primary-orange;
+                    font-weight: bold;
+                }
+            }
+
+            .carousel-indicators {
+                position: static;
+                margin-top: 30px;
+                justify-content: center;
+
+                li {
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 50%;
+                    background-color: $light-orange;
+                    border: none;
+                    opacity: 1;
+                    margin: 0 5px;
+
+                    &.active {
+                        background-color: $primary-orange;
+                    }
+                }
+            }
+        }
+
+
+
+    }
+}
+
+/* Responsive Media Query */
+@media (max-width: 1355px) {
+    .ex_sec {
+        .ex_secall {
+            /* 1. تحويل الحاوية لتصبح عمودية */
+            position: static;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            .ex_secap {
+                /* 2. إلغاء العرض الثابت (40%) وجعله يملأ الشاشة */
+                width: 100% !important;
+                max-width: 100%;
+            }
+
+            .ex_secallp1 {
+                width: 100%;
+                /* 3. إضافة مسافة في الأسفل لفصل الكارت عن الكاروسيل */
+                margin-bottom: 60px;
+                order: 1;
+                /* التأكد أن الكارت يظهر أولاً */
+
+                .ex_secap1 {
+                    /* 4. إرجاع العنصر لمكانه الطبيعي (إلغاء absolute المزعج) */
+                    position: relative !important;
+                    top: 0 !important;
+                    left: 0 !important;
+                    padding: 30px 15px;
+
+                    /* تصغير حجم الخط ليناسب الموبايل */
+                    a {
+                        font-size: 22px;
+                    }
+
+                    form button {
+                        /* ضبط مكان زر الإرسال */
+                        left: auto;
+                        right: 0;
+                    }
+                }
+            }
+
+            .ex_secallp2 {
+                width: 100%;
+                order: 2;
+                padding: 10px 0px;
+
+                .ex_secap2 {
+                    .testimonial-section {
+                        padding: 30px 0;
+                        background-color: transparent; // اختيار اختياري لجمالية الموبايل
+
+                        .testimonial-content {
+                            /* 5. توسيط النص في الموبايل */
+                            text-align: center;
+                            padding: 0;
+
+                            .quote {
+                                font-size: 1rem;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// END ex_sec
+
+
+// Start welcom_sec
+
+.welcom_sec {
+    margin-top: 0px;
+    display: flex;
+
+
+    .welcom_secp1 {
+        width: 50%;
+        height: 700px;
+        background-position: center;
+        background-size: cover !important;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .im_i {
+            width: 60%;
+        }
+    }
+
+    .welcom_secp2 {
+        padding-top: 100px;
+        padding-right: 20px;
+        padding-left: 50px;
+        width: 40%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 30px;
+
+        h6 {
+            font-size: 36px;
+            color: #000;
+        }
+
+        p {
+            font-size: 17px;
+            line-height: 38px;
+            text-align: justify;
+        }
+
+        a {
+            display: inline-block;
+            padding: 16px 43px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #fff;
+            border-radius: 50px;
+            background-color: $sub_color;
+            transition: $tran;
+
+            &:hover {
+                background-color: #fff;
+                color: $sub_color;
+                border: 1px solid $sub_color;
+            }
+
+            &:active {
+                background-color: #fff;
+                color: rgba(101, 0, 255, 0.8);
+                border-color: rgba(101, 0, 255, 0.8);
+            }
+        }
+    }
+}
+
+@media (min-width:320px) and (max-width:999px) {
+    .welcom_sec {
+        flex-direction: column;
+
+        .welcom_secp1 {
+            width: 60%;
+            height: 400px;
+            margin: auto;
+            background: none;
+
+            .im_i {
+                width: 60%;
+            }
+        }
+
+        .welcom_secp2 {
+            width: 100%;
+            text-align: center;
+            padding: 40px;
+
+            h6 {
+                font-size: 26px;
+            }
+
+            p {
+                line-height: 30px;
+            }
+
+            a {
+                margin: auto;
+                padding: 10px 33px;
+            }
+
+        }
+    }
+}
+
+// End welcom_sec
+
+
+// Start secWel_sec
+
+.secWel_sec {
+    display: flex;
+    justify-content: space-between !important;
+    align-items: center;
+    transition: $tran;
+
+    .welcom_secp1 {
+        padding-top: 100px;
+        padding-left: 100px;
+        width: 40%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 30px;
+
+        h6 {
+            font-size: 36px;
+            color: #000;
+        }
+
+        p {
+            font-size: 17px;
+            line-height: 38px;
+            text-align: justify;
+        }
+
+        a {
+            padding: 16px 43px;
+            font-size: 18px;
+            font-weight: bold;
+            text-decoration: none;
+            color: #fff;
+            border-radius: 50px;
+            background-color: $sub_color;
+            transition: $tran;
+
+            &:hover {
+                background-color: #fff;
+                color: $sub_color;
+                border: 1px solid $sub_color;
+            }
+
+            &:active {
+                background-color: #fff;
+                color: rgba(101, 0, 255, 0.8);
+                border-color: rgba(101, 0, 255, 0.8);
+            }
+        }
+    }
+
+    .welcom_secp2 {
+        width: 50%;
+        height: 700px;
+        background-position: center;
+        background-size: cover !important;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .im_i {
+            width: 65%;
+        }
+    }
+}
+
+@media (min-width:320px) and (max-width:999px) {
+    .fasel {
+
+        margin: 30px;
+        width: 80%;
+        height: 3px;
+        border-radius: 20px;
+        background-color: $sub_color;
+    }
+
+    .secWel_sec {
+        flex-direction: column;
+
+        .welcom_secp1 {
+            width: 100%;
+            text-align: center;
+            padding: 40px;
+
+            h6 {
+                font-size: 26px;
+            }
+
+            p {
+                line-height: 30px;
+            }
+
+            a {
+                margin: auto;
+                padding: 10px 33px;
+            }
+
+        }
+
+        .welcom_secp2 {
+            width: 60%;
+            height: 400px;
+            margin: auto;
+            background: none;
+
+            .im_i {
+                width: 60%;
+            }
+        }
+
+    }
+}
+
+// End secWel_sec
+// Start secWel_sec
+.goles_sec {
+    padding-top: 50px;
+
+    .goles_secpall {
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 100px;
+        text-align: center;
+
+        .goles_secson {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+
+            img {
+                object-fit: cover !important;
+                padding: 20px;
+                border-radius: 50%;
+                margin: auto;
+            }
+
+            @media (min-width:320px) and (max-width:999px) {
+                img {
+                    padding: 10px;
+                }
+            }
+
+            h6 {
+                font-size: 26px;
+                color: #000;
+            }
+
+            @media (min-width:320px) and (max-width:999px) {
+                h6 {
+                    padding-top: 15px;
+                    font-size: 19px;
+                }
+            }
+        }
+
+        .goles_secson1 {
+            img {
+                background-color: #4bd2ff;
+                box-shadow: 0 0 32px 10px rgba(75, 210, 255, 0.7);
+            }
+        }
+
+        .goles_secson2 {
+            img {
+                background-color: #694bff;
+                box-shadow: 0 0 32px 10px rgba(105, 75, 255, 0.7);
+            }
+        }
+
+        .goles_secson3 {
+            img {
+                background-color: #ffb14b;
+                box-shadow: 0 0 32px 10px rgba(255, 177, 75, 0.7);
+            }
+        }
+    }
+
+    @media (min-width:515px) and (max-width:999px) {
+        .goles_secpall {
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+}
+
+// End secWel_sec
+
+.foot {
+    .fasal2 {
+        margin-top: 30px;
+        height: 3px;
+        border-radius: 20px;
+        background-color: #c9c9c9;
+    }
+
+    @media (min-width:320px) and (max-width:999px) {
+        .fasal2 {
+            margin-top: 20px;
+            background-color: #694bff;
+        }
+    }
+
+    .p2 {
+        padding: 52px 0px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        p {
+            color: #c9c9c9;
+            font-size: 14px;
+            word-spacing: 4px;
+        }
+
+        ul {
+            list-style-type: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 53px;
+
+            li {
+                a {
+                    display: inline-block;
+                    font-size: 14px;
+                    color: #c9c9c9;
+                    transition: $tran;
+
+                    &:hover {
+                        color: $sub_color;
+                    }
+
+                    &:hover::after {
+                        background-color: $sub_color;
+                        width: 100%;
+                    }
+
+                    &::after {
+                        content: "";
+                        display: block;
+                        height: 2px;
+                        width: 0%;
+                        background-color: #c9c9c9;
+                        transition: $tran;
+
+                    }
+
+                    &:active {
+                        color: #694bff;
+                    }
+
+                    &:active::after {
+                        background-color: #694bff;
+                    }
+                }
+            }
+        }
+
+    }
+
+    @media (min-width:320px) and (max-width:999px) {
+        .p2 {
+            margin-top: 15px;
+            background-color: #694bff;
+            border-radius: 20px;
+            padding: 32px 0px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            ul {
+                gap: 5px;
+                li {
+                     a {
+                    font-size: 10px;
+
+                    &:hover {
+                        color: #fff;
+                    }
+
+                    &:hover::after {
+                        background-color: #fff;
+                        width: 100%;
+                    }
+
+                    &::after {
+                        content: "";
+                    }
+
+                    &:active {
+                        color: $sub_color;
+                    }
+
+                    &:active::after {
+                        background-color: $sub_color;
+                    }
+                }
+                }
+            }
+        }
+    }
+
+}
+
+/* =============================================================================
+   إضافات وإصلاحات (مضافة في آخر الملف، وكودك الأصلي فوقها زي ما هو)
+   ============================================================================= */
+
+/* ---------- كارت الإيميل والآراء: كان ثابت على left 151px فيطلع من الشاشة بين 1356 و1470 ---------- */
+@media (min-width: 1356px) {
+  .ex_sec .ex_secall {
+    left: min(151px, calc(100% - 1320px));
+  }
+}
+
+/* ---------- صورة أول الصفحة على الموبايل الصغير كانت أعرض من الشاشة ---------- */
+@media (max-width: 400px) {
+  .hed .hed_content .hed_contentp2 .im1 {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ---------- قايمة الموبايل: كانت بالـ hover بس، فبقت بالضغط كمان ---------- */
+@media (max-width: 999px) {
+  .hed .na_v .mob_cont span.menu-open .sons_bar .ul_bars {
+    max-height: 500px;
+    opacity: 1;
+    visibility: visible;
+    padding: 20px;
+  }
+}
+
+/* على التليفون الـ hover بيفضل شغال بعد اللمسة، فبنقفله لحد ما القايمة تتفتح بالضغط */
+@media (hover: none) {
+  .hed .na_v .mob_cont span:not(.menu-open):hover .sons_bar .ul_bars {
+    max-height: 0;
+    opacity: 0;
+    visibility: hidden;
+    padding: 0 20px;
+  }
+}
+
+.hed .na_v .mob_cont span .bar {
+  cursor: pointer;
+}
+
+/* ---------- رسالة الفورم واللينكات اللي ملهاش صفحة ---------- */
+.demo_toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 3000;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 25px;
+  background-color: #2d2a4a;
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: all 0.4s ease;
+}
+
+.demo_toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
